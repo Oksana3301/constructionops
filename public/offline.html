@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - BoardMate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .offline-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            margin: 1rem;
+        }
+
+        .offline-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: #f3f4f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .offline-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .offline-message {
+            color: #6b7280;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .retry-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .retry-button:hover {
+            background: #1d4ed8;
+        }
+
+        .retry-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .offline-features {
+            text-align: left;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .offline-features h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .connection-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        .status-offline {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .status-online {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        @media (max-width: 480px) {
+            .offline-container {
+                padding: 1.5rem;
+            }
+            
+            .offline-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon pulse">
+            📡
+        </div>
+        
+        <h1 class="offline-title">Anda Sedang Offline</h1>
+        
+        <p class="offline-message">
+            Tidak dapat terhubung ke internet. Beberapa fitur mungkin tidak tersedia, 
+            tetapi Anda masih dapat menggunakan fitur offline.
+        </p>
+        
+        <button class="retry-button" onclick="checkConnection()" id="retryBtn">
+            Coba Lagi
+        </button>
+        
+        <div class="connection-status status-offline" id="connectionStatus">
+            Status: Offline
+        </div>
+        
+        <div class="offline-features">
+            <h3>Fitur yang Tersedia Offline:</h3>
+            <ul class="feature-list">
+                <li>Lihat data yang sudah di-cache</li>
+                <li>Buat catatan sementara</li>
+                <li>Akses checklist QC offline</li>
+                <li>Lihat progress yang tersimpan</li>
+                <li>Sinkronisasi otomatis saat online</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let isOnline = navigator.onLine;
+        
+        function updateConnectionStatus() {
+            const statusElement = document.getElementById('connectionStatus');
+            const retryBtn = document.getElementById('retryBtn');
+            
+            if (navigator.onLine) {
+                statusElement.textContent = 'Status: Online';
+                statusElement.className = 'connection-status status-online';
+                retryBtn.textContent = 'Kembali ke Aplikasi';
+                retryBtn.onclick = () => window.location.href = '/';
+            } else {
+                statusElement.textContent = 'Status: Offline';
+                statusElement.className = 'connection-status status-offline';
+                retryBtn.textContent = 'Coba Lagi';
+                retryBtn.onclick = checkConnection;
+            }
+        }
+        
+        function checkConnection() {
+            const retryBtn = document.getElementById('retryBtn');
+            retryBtn.disabled = true;
+            retryBtn.textContent = 'Memeriksa...';
+            
+            // Simulate connection check
+            setTimeout(() => {
+                if (navigator.onLine) {
+                    // Try to fetch a small resource to verify connection
+                    fetch('/manifest.json', { 
+                        method: 'HEAD',
+                        cache: 'no-cache'
+                    })
+                    .then(() => {
+                        window.location.href = '/';
+                    })
+                    .catch(() => {
+                        retryBtn.disabled = false;
+                        updateConnectionStatus();
+                    });
+                } else {
+                    retryBtn.disabled = false;
+                    updateConnectionStatus();
+                }
+            }, 1000);
+        }
+        
+        // Listen for online/offline events
+        window.addEventListener('online', () => {
+            isOnline = true;
+            updateConnectionStatus();
+            
+            // Show notification that we're back online
+            if ('serviceWorker' in navigator && 'Notification' in window) {
+                navigator.serviceWorker.ready.then(registration => {
+                    registration.showNotification('BoardMate', {
+                        body: 'Koneksi internet telah pulih!',
+                        icon: '/icons/icon-192x192.png',
+                        tag: 'connection-restored'
+                    });
+                });
+            }
+        });
+        
+        window.addEventListener('offline', () => {
+            isOnline = false;
+            updateConnectionStatus();
+        });
+        
+        // Initialize status
+        updateConnectionStatus();
+        
+        // Auto-retry every 30 seconds when offline
+        setInterval(() => {
+            if (!navigator.onLine) {
+                checkConnection();
+            }
+        }, 30000);
+        
+        // Register service worker if available
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('Service Worker registered:', registration);
+                })
+                .catch(error => {
+                    console.log('Service Worker registration failed:', error);
+                });
+        }
+    </script>
+</body>
+</html>
