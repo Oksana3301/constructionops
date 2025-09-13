@@ -143,8 +143,10 @@ const nextConfig = {
     return config;
   },
 
-  // Output configuration
-  output: 'standalone',
+  // Output configuration for deployment
+  output: 'export',
+  trailingSlash: true,
+  distDir: 'out',
   
   // Compression
   compress: true,
@@ -180,8 +182,8 @@ const nextConfig = {
     ];
   },
 
-  // Static file serving optimization
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/static' : '',
+  // Asset prefix for CDN (disabled for Firebase hosting)
+  // assetPrefix: process.env.NODE_ENV === 'production' ? '/static' : '',
   
   // Trailing slash configuration
   trailingSlash: false,
@@ -209,12 +211,12 @@ const nextConfig = {
     ignoreBuildErrors: false,
   },
 
-  // Internationalization
-  i18n: {
-    locales: ['id', 'en'],
-    defaultLocale: 'id',
-    localeDetection: true,
-  },
+  // Internationalization (disabled for static export)
+  // i18n: {
+  //   locales: ['id', 'en'],
+  //   defaultLocale: 'id',
+  //   localeDetection: true,
+  // },
 
   // API routes configuration
   api: {
