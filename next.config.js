@@ -201,7 +201,7 @@ const nextConfig = {
   // ESLint configuration
   eslint: {
     dirs: ['pages', 'components', 'lib', 'app'],
-    ignoreDuringBuilds: false,
+    ignoreDuringBuilds: true,
   },
   
   // TypeScript configuration

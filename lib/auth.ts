@@ -27,7 +27,7 @@ export function hasPermission(
  * Mengkonversi role menjadi daftar permissions
  */
 export function getRolePermissions(role: Role): string[] {
-  return CONSTRUCTION_PERMISSIONS[role.toUpperCase() as keyof typeof CONSTRUCTION_PERMISSIONS] || [];
+  return [...(CONSTRUCTION_PERMISSIONS[role.toUpperCase() as keyof typeof CONSTRUCTION_PERMISSIONS] || [])];
 }
 
 /**

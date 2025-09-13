@@ -64,14 +64,59 @@ interface AuditLog {
   metadata?: Record<string, any>;
 }
 
+// Types for audit stats
+interface AuditStats {
+  total: number;
+  success: number;
+  failed: number;
+  warning: number;
+  critical: number;
+  byCategory: {
+    authentication: number;
+    authorization: number;
+    data_access: number;
+    data_modification: number;
+    system: number;
+    security: number;
+  };
+  bySeverity: {
+    low: number;
+    medium: number;
+    high: number;
+    critical: number;
+  };
+  byUser: {
+    [key: string]: number;
+  };
+}
+
 // Mock stats for dashboard
-const mockStats = {
-  totalEvents: 1247,
-  criticalAlerts: 3,
-  activeUsers: 28,
-  systemUptime: 99.8,
-  avgResponseTime: 245,
-  errorRate: 0.02
+const mockStats: AuditStats = {
+  total: 1247,
+  success: 1180,
+  failed: 45,
+  warning: 19,
+  critical: 3,
+  byCategory: {
+    authentication: 320,
+    authorization: 180,
+    data_access: 450,
+    data_modification: 200,
+    system: 67,
+    security: 30
+  },
+  bySeverity: {
+    low: 890,
+    medium: 334,
+    high: 20,
+    critical: 3
+  },
+  byUser: {
+    'admin': 450,
+    'manager1': 320,
+    'staff1': 280,
+    'staff2': 197
+  }
 };
 
 // Mock data untuk audit logs
